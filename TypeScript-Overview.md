@@ -1,4 +1,4 @@
-# Function Overloading
+## Function Overloading
 
 ```typescript
 function addInt(n: number, m: number): number;
@@ -17,7 +17,7 @@ console.log(addInt('3', '4')) // '7'
 console.log(addInt(5, '6')) // error
 ```
 
-# Type Guards
+## Type Guards
 
 ```typescript
 type Item = string | number | unknown[];
@@ -60,7 +60,7 @@ console.log(truncate('Hello', 3)); // "Hel"
 console.log(truncate(12345, 3)); // 123
 console.log(truncate([1, 2, 3, 4, 5], 3)); // [1, 2, 3]
 ```
-# const assertions    
+## const assertions    
 `แบบที่ 1`   
 ```typescript
 const theme = {
@@ -95,6 +95,8 @@ const theme = {
 มี read only      
 <img width="460" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/e01fd090-7cac-4146-9eda-c71a678bb171">
 
+# Advanced Types
+## Template Literal Types
 
 ```typescript
 ```
