@@ -99,21 +99,161 @@ const theme = {
 ## Template Literal Types
 
 ```typescript
+type verticalAlignment = 'top' | 'middle' | 'bottom';
+type horizontalAlignment = 'left' | 'center' | 'right';
+
+// type Alignment = 
+//     | 'top-left'
+//     | 'top-center'
+//     | 'top-right'
+//     | 'middle-left'
+//     | 'middle-center'
+//     | 'middle-right'
+//     | 'bottom-left'
+//     | 'bottom-center'
+//     | 'bottom-right'
+
+type Alignment = `${verticalAlignment}-${horizontalAlignment}`
+```
+<img width="797" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/fc0647fc-25e1-49d6-805f-ebda3d41800c">
+
+## Union Types
+
+เครื่องหมาย union | สื่อความหมายว่าหรือ ตัว union type ใช้ควบคู่กับตัว type alias เพื่อสร้าง  Type ใหม่
+แล้วบอกว่า Type ใหม่นี้สามารถเป็นชนิดข้อมูลใดได้บ้าง   
+
+```typescript
+type Printable = string | string[]
+
+const text: Printable = 'my message';
+
+function format(thing: Printable): string {
+    if (Array.isArray(thing)) return thing.join(', ');
+
+    return thing;
+}
+
+format(['Hello', 'World']); // "Hello, World"
+format('hi'); // "hi"
 ```
 
 ```typescript
+interface Human {
+    name: string;
+    talk: () => void;
+}
+
+interface Cat {
+    name: string;
+    walk: () => void;
+    meow: () => void;
+}
+
+const person: Human | Cat = {
+    name: 'Somchai',
+    talk() {
+        console.log('Talking...');
+    },
+};
+```
+## Discriminated Unions
+```typescript
+interface Triangle {
+    type: 'triangle';
+    base: number;
+    height: number;
+}
+
+interface Regtangle {
+    type: 'regtangle';
+    width: number;
+    height: number;
+}
+
+interface Circle {
+    type: 'circle';
+    radius: number;
+}
+
+type Shape = Triangle | Regtangle | Circle;
+
+function assertNever(x: never): never {
+    throw new Error('Unexpected value. Should have been never.');
+}
+
+function area(s: Shape) {
+    switch (s.type) {
+        case 'circle':
+            return Math.PI * s.radius ** 2;
+        case 'triangle':
+            return 0.5 * s.height * s.base;
+        case 'regtangle':
+            return s.width * s.height;
+        default:
+            return assertNever(s)
+    }
+}
+
+area({ width: 20, height: 10, type: 'regtangle' })
 ```
 
-```typescript
-```
+## Intersection Types
 
 ```typescript
-```
+interface Identity {
+    id: number;
+    name: string;
+}
 
-```typescript
-```
+interface Contact {
+    email: string;
+    phone: string;
+    address: string;
+}
 
+type Employee = Identity & Contact // <-- &
+
+const somchai: Employee = {
+    id: 11001,
+    name: 'Somchai',
+    email: 'somchai@haha.com',
+    phone: '082-111-1111',
+    address: '111/11',
+}
+```
+## keyof
 ```typescript
+interface Person {
+    name: string;
+    age: number;
+    address: string;
+}
+
+// type PersonKeys = 'name' | 'age' | 'address';
+type PersonKeys = keyof Person;
+
+// type PersonAgeType = number;
+type PersonAgeType = Person['age'];
+
+// type PersonValues = string | number;
+type PersonValues_1 = Person['name' | 'age' | 'address'];
+// ใช้แบบ keyof ก็ได้
+type PersonValues_2 = Person[keyof Person];
+
+// ลองใช้งาน keyof
+const person: Person = {
+    name: 'Somchai',
+    age: 24,
+    address: '111/11'
+}
+
+function printValue(key: keyof Person) {
+    console.log(person[key])
+}
+
+printValue("name") // "Somchai"
+printValue("age") // 24
+printValue("address") // "111/11"
 ```
 
 ```typescript
