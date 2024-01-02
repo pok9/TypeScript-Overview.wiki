@@ -256,8 +256,24 @@ printValue("age") // 24
 printValue("address") // "111/11"
 ```
 
+## Indexable Types
+
 ```typescript
+interface States {
+    [state: string]: boolean;
+}
+
+const states: States = { enables: true, readable: true } 
 ```
+
+ทำไม่ได้ key ต้องเป็น string, value ต้องเป็น boolean
+
+<img width="978" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/5db8b577-6290-45c8-8578-a012135fc55b">
+
+ทำได้    
+<img width="454" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/d25ce85b-ce33-4703-b022-887afeb9dc05">
+
+## Mapped Types
 
 ```typescript
 ```
