@@ -339,7 +339,11 @@ type PersonSubscribers = {
     [K in keyof Person as `${K}Changed`]: (key: K, value: Person[K]) => void;
 }
 ```
+
+## ข้อแตกต่างระหว่าง Type Alias กับ Interfaces
+
 ```typescript
+
 ```
 ```typescript
 ```
