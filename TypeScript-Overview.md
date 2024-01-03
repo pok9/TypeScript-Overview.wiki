@@ -276,6 +276,51 @@ const states: States = { enables: true, readable: true }
 ## Mapped Types
 
 ```typescript
+
+interface Course {
+    title: string;
+    credit: number;
+}
+
+---------------------------------------------------
+// type CourseReadOnly = {
+//     readonly title: string;
+//     readonly credit: number;
+// }
+type CourseReadOnly = {
+    readonly [K in keyof Course]: Course[K];
+}
+---------------------------------------------------
+
+// type CourseReadOnlyWithSemaster = {
+//     readonly title: string;
+//     readonly credit: number;
+//     semaster: string;
+// }
+type CourseReadOnlyWithSemaster1 = CourseReadOnly & { semaster: string };
+// หรือ
+type CourseReadOnlyWithSemaster2 = {
+    readonly [K in keyof Course]: Course[K];
+} & { semaster: string };
+---------------------------------------------------
+
+// type CourseOptional = {
+//     title?: string;
+//     credit?: number;
+// }
+type CourseOptional = {
+    [K in keyof Course]?: Course[K];
+}
+---------------------------------------------------
+
+// type CourseReadOnlyRequired = {
+//     readonly title: string;
+//     readonly credit: number;
+// }
+type CourseReadOnlyRequired = {
+    readonly [K in keyof CourseOptional]-?: Course[K]
+}
+
 ```
 
 ```typescript
