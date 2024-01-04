@@ -1,3 +1,45 @@
+# เริ่มต้นกับ TypeScript
+
+## TypeScript คืออะไร
+
+## การติดตั้งและใช้งาน TypeScript
+
+## tsconfig.json
+
+# Basic Types
+
+## Primitive Data Types
+
+## Literal Types
+
+## Strict Null Checks
+
+## ชนิดข้อมูล any และ unknown
+
+## ชนิดข้อมูล void และ never
+
+## Type Assertions
+
+# Composition/Compound Types
+
+## Array
+
+## Tuples และ Labeled Tuples
+
+## Enums
+
+## Interfaces
+
+## Extending Interfaces
+
+## Readonly และ Optional Properties
+
+## Type Alias
+
+## Excess Property Checks
+
+## ฟังก์ชันและการจัดการชนิดข้อมูล
+
 ## Function Overloading
 
 ```typescript
