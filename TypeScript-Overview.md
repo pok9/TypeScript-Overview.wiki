@@ -397,8 +397,11 @@ type Person = {
     age: number;
     gender: string;
 }
+```
 
-// ---------------------------------------------
+interface ใช้ extends 
+type alias ใช้ intersection
+```typescript
 interface Website {
     url: string;
 }
@@ -411,7 +414,9 @@ interface Article {
 interface BlogPost extends Website, Article {
     view: number;
 }
-// ---------------------------------------------
+
+//--------------------------------------------------------
+
 type Website = {
     url: string;
 }
@@ -421,12 +426,12 @@ type Article = {
     content: string;
 }
 
-type BlogPost = Website &
-    Article & {
-        view: number;
+type BlogPost = Website & Article & {
+    view: number;
 };
-// ---------------------------------------------
-
+```
+interface สามารถ ขยายความสามารถบนตัวมันเองได้
+```typescript
 interface Person {
     name: string;
     age: number;
@@ -451,11 +456,14 @@ type Person {
 type Person {
     gender: string;
 }
-// ---------------------------------------------
+```
+interface สร้างการทำงาน map type เหมือนกับ type alias  ไม่ได้
+```typescript
 interface Course {
     title: string;
     credit: number;
 }
+
 
 type CourseReadOnly = {
     readonly [K in keyof Course]: Course[K];
@@ -463,12 +471,6 @@ type CourseReadOnly = {
 ```
 
 # Classes
-
-```typescript
-```
-
-```typescript
-```
 
 ## Classes
 
@@ -511,12 +513,6 @@ type CourseReadOnly = {
 ```
 
 # Generic และ Constraints
-
-```typescript
-```
-
-```typescript
-```
 
 ## Generic Functions และ Generic Classes
 
@@ -567,12 +563,6 @@ type CourseReadOnly = {
 ```
 
 # Utility Types
-
-```typescript
-```
-
-```typescript
-```
 
 ## Intrinsic String Types
 
@@ -639,12 +629,6 @@ type CourseReadOnly = {
 ```
 
 # Declaration Files
-
-```typescript
-```
-
-```typescript
-```
 
 ## Definitely Typed
 
