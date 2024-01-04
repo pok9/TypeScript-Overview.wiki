@@ -475,9 +475,56 @@ type CourseReadOnly = {
 ## Classes
 
 ```typescript
+// const somchai = {
+//     name: 'Somchai',
+//     age: 24,
+//     printDetails() {
+//         console.log('name:', this.name, 'age:', this.age);
+//     },
+// };
+
+// const somsree = {
+//     name: 'Somsree',
+//     age: 18,
+//     printDetails() {
+//         console.log('name:', this.name, 'age:', this.age);
+//     }
+// };
+
+class Person {
+    name: string;
+    age: number;
+
+    constructor(name: string, age: number) {
+        this.name = name;
+        this.age = age;
+    }
+
+    // method
+    printDetails() {
+        console.log('name:', this.name, 'age:', this.age);
+    }
+}
+
+const somchai = new Person('Somchai', 24)
+
+somchai.name;
+somchai.age;
+somchai.printDetails()
+const somsree = new Person('Somsree', 18)
 ```
 
 ```typescript
+// เมื่อไหร่ที่ class มีข้อมูล ข้อมูลนั้นจะจัดเก็บแยกในแต่ละ object
+// แต่ถ้า class มีส่วนของ method ส่วนของ method นั้นจะจัดเก็บแยก และมีอยู่แค่ตัวเดียว 
+// เมื่อไหร่ที่ object ทำการเรียก method ก็จะเป้นการเรียก method ที่แชร์ร่วมกัน
+somchai                 somsree
+name: 'Somchai'         name: 'Somsree'
+age: 24                 age: 18
+printDetails            printDetails
+     |                       |
+     |                       |
+            printDetails
 ```
 
 ## Inheritance
