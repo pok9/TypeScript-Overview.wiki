@@ -340,10 +340,84 @@ type PersonSubscribers = {
 }
 ```
 
+-----
 ## ข้อแตกต่างระหว่าง Type Alias กับ Interfaces
 
 ```typescript
+interface Person {
+    name: string;
+    age: number;
+    gender: string;
+}
 
+type Person = {
+    name: string;
+    age: number;
+    gender: string;
+}
+
+// ---------------------------------------------
+interface Website {
+    url: string;
+}
+
+interface Article {
+    title: string;
+    content: string;
+}
+
+interface BlogPost extends Website, Article {
+    view: number;
+}
+// ---------------------------------------------
+type Website = {
+    url: string;
+}
+
+type Article = {
+    title: string;
+    content: string;
+}
+
+type BlogPost = Website &
+    Article & {
+        view: number;
+};
+// ---------------------------------------------
+
+interface Person {
+    name: string;
+    age: number;
+}
+
+interface Person {
+    gender: string;
+}
+
+const person: Person {
+    name: 'Somchai',
+    age: 24,
+    gender: 'male',
+}
+// ---------------------------------------------
+type Person {
+    name: string;
+    age: number;
+}
+
+// Duplicate identifier 'Person'.
+type Person {
+    gender: string;
+}
+// ---------------------------------------------
+interface Course {
+    title: string;
+    credit: number;
+}
+
+type CourseReadOnly = {
+    readonly [K in keyof Course]: Course[K];
+}
 ```
 ```typescript
 ```
