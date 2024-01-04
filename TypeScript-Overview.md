@@ -559,7 +559,56 @@ myAcc1.getInterest(); // 70
 
 ## Inheritance
 
+การสืบทอด หมายความว่า แม่ของเรามีอะไรอยู่ข้างในลูกของเราจะได้รับการสืบทอดสิ่งนั้นมาด้วย
+
 ```typescript
+class BankAccount {
+    balance: number;
+
+    constructor(balance: number) {
+        this.balance = balance;
+    }
+
+    withdraw(amount: number) {
+        if (amount <= this.balance) this.balance -= amount;
+    }
+
+    deposit(amount: number) {
+        if (amount > 0) this.balance += amount;
+    }
+}
+
+class SavingAccount extends BankAccount {
+    static interestRate = 3.5;
+    debitCard: number;
+
+    constructor(balance: number, debitCard: number) {
+        super(balance);
+        this.debitCard = debitCard;
+    }
+
+    getInterest() {
+        return this.balance * SavingAccount.interestRate;
+    }
+}
+
+class FixedAccount extends BankAccount {
+    static interestRate = 5;
+
+    constructor(balance: number) {
+        super(balance)
+    }
+
+    getInterest() {
+        if (this.balance < 10_000) return this.balance;
+        return this.balance * FixedAccount.interestRate;
+    }
+}
+
+const myAcc1 = new SavingAccount(1000, 123456);
+myAcc1.deposit(100)
+
+console.log(myAcc1.balance) // 1100
 ```
 
 ```typescript
