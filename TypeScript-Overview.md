@@ -419,47 +419,203 @@ type CourseReadOnly = {
     readonly [K in keyof Course]: Course[K];
 }
 ```
-```typescript
-```
+
+# Classes
 
 ```typescript
 ```
 
 ```typescript
 ```
+
+## Classes
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+## Inheritance
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+## Access Modifiers
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+## Parameter Properties
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+## Abstract Classes
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+# Generic และ Constraints
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+## Generic Functions และ Generic Classes
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+## การใช้ Generic Types กับ Type Aliases และ Interfaces
+
 ```typescript
 ```
+
 ```typescript
 ```
+
+## Generic Constraints
+
 ```typescript
 ```
+
+```typescript
+```
+
+## Conditional Types
+
+```typescript
+```
+
+```typescript
+```
+
+## Type Inference
+
+```typescript
+```
+
+```typescript
+```
+
+## Recursive Conditional Types
+
+```typescript
+```
+
+```typescript
+```
+
+# Utility Types
+
+```typescript
+```
+
+```typescript
+```
+
+## Intrinsic String Types
+
+```typescript
+```
+
+```typescript
+```
+
+## Exclude และ Extract
+
+```typescript
+```
+
+```typescript
+```
+
+## NonNullable
+
+```typescript
+```
+
+```typescript
+```
+
+## Record
+
+```typescript
+```
+
+```typescript
+```
+
+## ReturnType
+
+```typescript
+```
+
+```typescript
+```
+
+## Parameters
+
+```typescript
+```
+
+```typescript
+```
+
+## Pick และ Omit
+
+```typescript
+```
+
+```typescript
+```
+
+## Required Partial และ Readonly
+
+```typescript
+```
+
+```typescript
+```
+
+# Declaration Files
+
+```typescript
+```
+
+```typescript
+```
+
+## Definitely Typed
+
+```typescript
+```
+
+```typescript
+```
+
+## การประกาศชนิดข้อมูลให้กับ library ด้วยตนเอง
+
+```typescript
+```
+
 ```typescript
 ```
