@@ -527,6 +527,36 @@ printDetails            printDetails
             printDetails
 ```
 
+// อีกตัวอย่าง   
+
+```typescript
+class BankAccount {
+    static interesRate = 3.5;
+    balance: number;
+
+    constructor(balance: number) {
+        this.balance = balance;
+    }
+
+    getInterest() {
+        return this.balance * BankAccount.interesRate;
+    }
+}
+
+const myAcc1 = new BankAccount(20);
+const myAcc2 = new BankAccount(30);
+myAcc1.balance; // 20
+myAcc1.getInterest(); // 70
+```
+
+ในส่วน object ใดที่สร้างขึ้นมา ค่าข้อมูลจะจัดเก็บอยู่ใน object
+แต่ส่วนของ method จะใช้งานแชร์ร่วมกันในทุกๆ object เพราะฉะนั้น method จะมีอยู่แค่ตัวเดียว
+สำหรับค่าข้อมูลที่เป็น property หรือ function ถ้าเติม static เข้าไปนำหน้า สิ่งนั้นก็จะเกิดขึ้นมาเป็นชุดข้อมูลเดียวเช่นเดียวกัน
+จะสังเกตเห็นว่าตอนนี้ในส่วนของ interestRate ก็จะมีค่า 3.5 เก็บแยกออกไปข้างนอก ไม่ได้เก็บอยู่ภายใต้ object ใด object นึง
+เวลาที่จะเข้าถึงค่าที่เป็น static เราจะต้องเอาชื่อ class ขึ้นต้น อย่างเช่น BankAccount.interesRate
+<img width="462" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/7dc2784d-3815-47d1-b8bc-ca5f55866633">
+
+
 ## Inheritance
 
 ```typescript
