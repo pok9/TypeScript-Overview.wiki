@@ -527,7 +527,7 @@ printDetails            printDetails
             printDetails
 ```
 
-// อีกตัวอย่าง   
+อีกตัวอย่าง   
 
 ```typescript
 class BankAccount {
