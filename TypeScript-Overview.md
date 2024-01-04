@@ -611,9 +611,6 @@ myAcc1.deposit(100)
 console.log(myAcc1.balance) // 1100
 ```
 
-```typescript
-```
-
 ## Access Modifiers
 
 ```typescript
