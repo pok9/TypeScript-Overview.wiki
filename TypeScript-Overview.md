@@ -658,7 +658,9 @@ class FixedAccount extends BankAccount {
 }
 ```
 
-<img width="444" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/b44b2611-ace4-426e-bb03-1536d2aa8120">    
+<img width="444" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/b44b2611-ace4-426e-bb03-1536d2aa8120">       
+
+
 SavingAccount เปรียบเสมือนเป็นบัญชีของเราเอง เพราะฉะนั้นเราไม่อยากให้คนอื่นซึ่งอยู่ในโลกภายนอกของเรา สามารถที่จะเข้าถึงข้อมูล `debitCard` ของเราได้
 เราจึงอยากที่จะให้ การเขาถึงข้อมูล `debitCard` นั้น เกิดขึ้นได้เฉพาะนั้นตัวเราคือ SavingAccount
 
@@ -742,10 +744,6 @@ public ความหมายคือเปิดเผยให้โลก�
 
 และนี้คือตัว private, protected, public, แล้วก็ readonly ในส่วนของการประกาศ class
 
-
-
-```typescript
-```
 
 ## Parameter Properties
 
