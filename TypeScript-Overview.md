@@ -614,7 +614,84 @@ console.log(myAcc1.balance) // 1100
 ## Access Modifiers
 
 ```typescript
+class BankAccount {
+    balance: number;
+
+    constructor(balance: number) {
+        this.balance = balance;
+    }
+
+    withdraw(amount: number) {
+        if (amount <= this.balance) this.balance -= amount;
+    }
+
+    deposit(amount: number) {
+        if (amount > 0) this.balance += amount;
+    }
+}
+
+class SavingAccount extends BankAccount {
+    static interestRate = 3.5;
+    debitCard: number;
+
+    constructor(balance: number, debitCard: number) {
+        super(balance);
+        this.debitCard = debitCard;
+    }
+
+    getInterest() {
+        return this.balance * SavingAccount.interestRate;
+    }
+}
+
+class FixedAccount extends BankAccount {
+    static interestRate = 5;
+
+    constructor(balance: number) {
+        super(balance)
+    }
+
+    getInterest() {
+        if (this.balance < 10_000) return this.balance;
+        return this.balance * FixedAccount.interestRate;
+    }
+}
 ```
+
+<img width="444" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/b44b2611-ace4-426e-bb03-1536d2aa8120">
+SavingAccount เปรียบเสมือนเป็นบัญชีของเราเอง เพราะฉะนั้นเราไม่อยากให้คนอื่นซึ่งอยู่ในโลกภายนอกของเรา สามารถที่จะเข้าถึงข้อมูล `debitCard` ของเราได้
+เราจึงอยากที่จะให้ การเขาถึงข้อมูล `debitCard` นั้น เกิดขึ้นได้เฉพาะนั้นตัวเราคือ SavingAccount
+
+อย่างเช่น
+<img width="538" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/61b457cb-ccd2-4c3f-a933-38e0f4bfa928">
+ถ้าเกิดมีส่วนใดส่วนหนึ่งของเรา ซึ่งอยู่ภายใต้ SavingAccount สามารถอนุญาตให้เรียก debitCard ได้
+
+แต่ถ้าเป็นโค้ดโลกภายนอกอย่างเช่น
+<img width="444" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/408dbd61-280d-4d53-bd18-ca15fbdc615f">
+อยู่นอก class เราไม่ควรจะอนุญาตให้สามารถเข้าถึงค่าข้อมูลที่เป็น ความลับแบบนี้ได้ 
+
+วิธีการป้องกันไม่ให้โลกภายนอกสามารถเข้าถึงข้อมูล `debitCard` ของเราได้
+<img width="516" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/10b596cc-3d5e-4b20-8b8b-5b4a95c87a3a">
+เราจะต้องทำการเติมสิ่งที่เรียกว่าเป็น `private` เข้าไปนำหน้าจะถือว่าข้อมูลที่เป็น property หรือ method นั้นเป็นแบบ private ถูกซ้อนเอาไว้ ให้สามารถเรียกใช้งานได้เฉพาะใน class และโลกภายนอกไม่สามารถเข้าถึงได้
+
+ดังนั้นบรรทัด 27
+<img width="530" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/0eb7445f-4666-4d7e-8108-87f15ead55d1">
+อยู่ภายใต้ class ของเราเลยยังสามารถเข้าถึง `this.debitCard` ได้
+
+แต่ว่าโลกภายนอกของเรา
+<img width="444" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/98bf949c-b401-4a39-a1b6-c0d9111ef336">
+ก็จะไม่สามารถเรียกใช้งาน `debitCard` ได้ เพราะว่า `debitCard` ของเราเป็น private เปรียบเสมือนสถานะการจริง ที่คนภายนอก ไม่ควรจะรู้ข้อมูลของ `debitCard` ของเรานั้นเอง
+
+เมื่อข้อมูลของ `debitCard` ถูกเรียกอยู่ภายใน class ของเราเอง ในclassของเราอาจจะไปแก้ไขข้อมูลของ `debitCard` ได้อย่างเช่น 
+<img width="518" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/07722fd1-bf24-4516-bf73-7c23ad0c19c5">
+แก้เป็น 789 ในลักษณะแบบนี้ ซึ่งในความเป็นจริงไม่ควรที่จะถูกแก้ไขได้
+
+วิธีป้องกันไม่ให้ถูกแก้ไข เราจะต้องใส่คำว่า `readonly` เพื่อเป็นการบอกอ่านได้อย่างเดียว
+<img width="533" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/c8614247-0deb-405a-bba8-cba376314f96">
+เมื่อเราใส่ `readonly` จะเห็นว่าบรรทัด 27 จะแดงขึ้นมา เพราะว่า `debitCard` ของเราตอนนี้จะสามารถอ่านได้อย่างเดียวเท่านั้น เราไม่สามารถแก้ไขค่าได้   
+โดยวิธีการของ readonly นั้นจะอนุญาตให้เราเขียนค่าของ `debitCard` ได้แค่ครั้งเดียวเท่านั้น
+
+//2:10 
 
 ```typescript
 ```
