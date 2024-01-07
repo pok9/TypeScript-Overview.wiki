@@ -689,9 +689,60 @@ SavingAccount เปรียบเสมือนเป็นบัญชีข
 วิธีป้องกันไม่ให้ถูกแก้ไข เราจะต้องใส่คำว่า `readonly` เพื่อเป็นการบอกอ่านได้อย่างเดียว    
 <img width="533" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/c8614247-0deb-405a-bba8-cba376314f96">     
 เมื่อเราใส่ `readonly` จะเห็นว่าบรรทัด 27 จะแดงขึ้นมา เพราะว่า `debitCard` ของเราตอนนี้จะสามารถอ่านได้อย่างเดียวเท่านั้น เราไม่สามารถแก้ไขค่าได้   
-โดยวิธีการของ readonly นั้นจะอนุญาตให้เราเขียนค่าของ `debitCard` ได้แค่ครั้งเดียวเท่านั้น
+โดยวิธีการของ `readonly` นั้นจะอนุญาตให้เราเขียนค่าของ `debitCard` ได้แค่ครั้งเดียวเท่านั้น คือใน constructor ถ้าไม่ใช้โค้ดใน constructor จะไม่อนุญาตให้เขียนค่าของ `debitCard` อีกเลย
 
-//2:10 
+เราเรียก `interestRate` ได้   
+<img width="263" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/6d142cb7-b43f-43ca-b554-f86044edf5b6">   
+จริงๆแล้ว `interestRate` หรืออัตราดอกเบี้ย ของสมุดบัญชีเงินฝากที่เป็นออมทรัพย์มันเหมือนกันทุกสมุดบัญชีเงินฝาก เพราะฉะนั้น `interestRate` ไม่ใช่ข้อมูลที่เป็นความรับอะไร เราอยากให้ทุกคนสามารถเข้าถึงค่านี้ได้ แต่เราไม่อยากให้แก้ไขค่าของ `interestRate` หรือว่าค่าของอัตราดอกเบี้ยไปเป็นค่าอื่น
+
+<img width="314" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/baf4c855-f0f6-44ad-a1ee-62235b4307e1">   
+ถ้าเราไม่อยากให้ `interestRate` ของ `SavingAccount` ถูกแก้ไข เราต้องไปใส่ readonly เข้าไป
+
+<img width="504" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/6837a647-4d13-4cb6-9bee-27904db07637">   
+
+พาเราใส่ readonly เสร็จจะสังเกตเห็นว่า   
+<img width="315" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/4656c51d-6e19-45d7-92f7-0e853f8a0466">    
+เราไม่สามารถแก้ไขค่า `interestRate` ได้   
+
+โดยปกติแล้ว property หรือ method อะไรก็ตาม ที่เราไม่ได้มีการเติม private หรือเติมคำอื่นลงไปนำหน้าแท้จริงแล้วจะมีคำว่า public อยู่นำหน้า   
+เช่น   
+<img width="520" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/c48de91b-f03e-43df-8564-db5d744573a7">   
+public ความหมายคือเปิดเผยให้โลกภายนอกสามารถเข้าถึงได้ เพราะฉะนั้นแล้ว `getInterest` ก็เลยถูกเรียกได้จากโลกภายนอก 
+<img width="432" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/9da0e0ee-5750-4686-ba3e-dff5a3628178">
+
+มาดูในส่วนของ `balance`   
+<img width="525" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/a08d2a4f-e4b3-4472-af81-e9adf53c2009">   
+
+`balance` อยู่ภายใต้ `BankAccount` เราไม่อยากให้โลกภายนอกเข้าถึงค่า `balance` นี้ได้     
+
+เราก็เลยเติมคำว่า private    
+<img width="505" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/7c5e714e-ca61-425f-a22f-52be0838a2f1">   
+
+พอเราทำการเติมคำว่า private เสร็จสิ่งที่มันจะเกิดขึ้นก็คือ ในตัวของ class ลูก `SavingAccount` และ `FixedAccount` จะไม่สามารถเขาถึงค่า `balance` ได้เลย   
+
+<img width="502" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/9f2323e4-6569-421c-a10d-a58495d49529">   
+
+<img width="498" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/adc4c1ca-2bec-4a00-b736-bed72cfa1025">   
+
+นั้นเป็นเพราะว่า เมื่อไหร่ที่เติมคำว่า private จะสามารถเข้าถึงค่า นั้นได้เฉพาะภายใต้ class ของมันเท่านั้น   
+
+แต่ถ้าเกิดเราบอกว่า ค่าตัวนี้ต้องการให้ตัวมันเองและ class ลูกเข้าถึงได้แต่ไม่ต้องการให้โลกภายนอกเข้าถึง เราจะต้องใช้คำว่า protected 
+
+<img width="525" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/0bf5ff44-0db3-41f3-b16c-e110d70e11f8">   
+
+เมื่อเราเติมคำว่า protected จะสังเกตเห็นว่า balance สามารถเข้าถึงได้ภายใต้ class ตัวมันเอง
+
+และสามารถเข้าถึงได้ภายใต้ class ลูกที่ทำการ extends ตัวมัน   
+<img width="510" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/a5e49c82-f23d-44d7-8f1d-fff140b7d9b2">   
+<img width="493" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/280dfd71-9332-4a94-a3fb-5c2463d3958b">   
+
+แต่ว่าถ้าเกิดเรียก `balance` จากโลกภายนอก    
+<img width="446" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/90fa38d0-d9ab-4cf5-885e-73c0da130d13">   
+จะเกิด error ขึ้นมาทันที  เพราะเราไม่สามารถเข้าถึงค่า `balance` จากโลกภายนอกได้
+
+และนี้คือตัว private, protected, public, แล้วก็ readonly ในส่วนของการประกาศ class
+
+
 
 ```typescript
 ```
