@@ -748,6 +748,56 @@ public ความหมายคือเปิดเผยให้โลก�
 ## Parameter Properties
 
 ```typescript
+class BankAccount {
+    // protected balance: number;
+
+    // constructor(balance: number) {
+    //     this.balance = balance;
+    // }
+
+    //* Parameter Properties ทำงานเหมือนกับที่คอมเมนต์ไว้ด้านบน
+    constructor(protected balance: number) {}
+
+    withdraw(amount: number) {
+        if (amount <= this.balance) this.balance -= amount;
+    }
+
+    deposit(amount: number) {
+        if (amount > 0) this.balance += amount;
+    }
+}
+
+class SavingAccount extends BankAccount {
+    static interestRate = 3.5;
+    // private readonly debitCard: number;
+
+    // constructor(balance: number, debitCard: number) {
+    //     super(balance);
+    //     this.debitCard = debitCard;
+    // }
+
+    //* Parameter Properties ทำงานเหมือนกับที่คอมเมนต์ไว้ด้านบน
+    constructor(balance: number, private readonly debitCard: number) {
+        super(balance);
+    }
+
+    getInterest() {
+        return this.balance * SavingAccount.interestRate;
+    }
+}
+
+class FixedAccount extends BankAccount {
+    static readonly interestRate = 5;
+
+    constructor(balance: number) {
+        super(balance)
+    }
+
+    getInterest() {
+        if (this.balance < 10_000) return this.balance;
+        return this.balance * FixedAccount.interestRate;
+    }
+}
 ```
 
 ```typescript
