@@ -864,6 +864,7 @@ class ตัวนั้นไม่มีส่วนของการ impleme
 
 ## Generic Functions และ Generic Classes
 
+Generic Functions
 ```typescript
 ```
 
