@@ -800,12 +800,10 @@ class FixedAccount extends BankAccount {
 }
 ```
 
-```typescript
-```
-
 ## Abstract Classes
 
 ```typescript
+
 ```
 
 ```typescript
