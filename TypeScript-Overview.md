@@ -803,11 +803,62 @@ class FixedAccount extends BankAccount {
 ## Abstract Classes
 
 ```typescript
+// class ต้องใส่ abstract ด้วยเพื่อให้ข้างในใส่ abstract ได้
+abstract class BankAccount {
+    constructor(protected balance: number) {}
 
+    withdraw(amount: number) {
+        if (amount <= this.balance) this.balance -= amount;
+    }
+
+    deposit(amount: number) {
+        if (amount > 0) this.balance += amount;
+    }
+
+    // method นี้จะต้องถูกเขียนในclassลูก
+    // และไม่มีส่วนของการ implement ในตัวของแม่
+    abstract getInterest(): void;
+}
+
+class SavingAccount extends BankAccount {
+    static interestRate = 3.5;
+   
+    constructor(balance: number, private readonly debitCard: number) {
+        super(balance);
+    }
+
+    getInterest() {
+        return this.balance * SavingAccount.interestRate;
+    }
+}
+
+class FixedAccount extends BankAccount {
+    static readonly interestRate = 5;
+
+    constructor(balance: number) {
+        super(balance)
+    }
+
+    getInterest() {
+        if (this.balance < 10_000) return this.balance;
+        return this.balance * FixedAccount.interestRate;
+    }
+}
 ```
 
-```typescript
-```
+ถ้าไม่ใส่ method getInterest   
+<img width="569" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/50721956-e797-46fe-a267-8a0ca5265519">
+
+<img width="582" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/ac16b699-c8b1-4c3f-bd44-8da6301531ff">
+
+class ใดๆที่เป็น abstract class มีข้อจำกกันอยู่อย่างนึงคือ   
+class ตัวนั้นไม่มีส่วนของการ implement บางอย่าง    
+อย่างเช่น ไม่มีส่วนของการ implement method getInterest   
+
+ดังนั้น class ที่เป็น abstract มันจะไม่สมบูรณ์ในตัวเอง พอไม่สมบูรณ์ในตัวเอง เราเลยไม่สามารถสร้าง object จาก class ที่เป็น abstract ได้ และ abstract class ไม่สมบูรณ์ในตัวมันเอง   
+อย่างเช่น   
+<img width="546" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/338d513e-f3b8-4c5a-a3ac-7a746a9132d1">
+
 
 # Generic และ Constraints
 
