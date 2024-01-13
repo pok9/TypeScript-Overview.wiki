@@ -910,9 +910,24 @@ s.pop(); // 3
 ## การใช้ Generic Types กับ Type Aliases และ Interfaces
 
 ```typescript
-```
+// interface
+interface Dict<T> {
+    [key: string]: T
+}
 
-```typescript
+// type a
+type Dict<T>  = {
+    [key: string]: T
+}
+
+function initialize<T>(keys: string[], value: T): Dict<T> {
+    return keys.reduce((result, key) => ({ ...result, [key]: value }), {});
+}
+
+// { a: 0, b: 0, c: 0 }
+const result = initialize(['a', 'b', 'c'], 0);
+
+console.log(result)
 ```
 
 ## Generic Constraints
