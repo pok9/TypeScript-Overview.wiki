@@ -866,9 +866,45 @@ class ตัวนั้นไม่มีส่วนของการ impleme
 
 Generic Functions
 ```typescript
+// nomal function
+// function last<T>(arr: T[], count: number) {
+//     return arr.slice(arr.length - count);
+// }
+
+// arrow function
+const last = <T>(arr: T[], count: number) => {
+    return arr.slice(arr.length - count);
+};
+
+// ระบุ type ส่ง generic
+last<number>([1, 2, 3, 4, 5], 3); // [3, 4, 5]
+last<string>(['A', 'B', 'C', 'D', 'E'], 2) // ['D','E']
+
+// infer type
+last([1, 2, 3, 4, 5], 3); // [3, 4, 5]
+last(['A', 'B', 'C', 'D', 'E'], 2) // ['D','E']
 ```
 
+Generic Classes
 ```typescript
+class Stack<T> {
+    private items: T[] = [];
+
+    push(item: T) {
+        this.items.push(item);
+    }
+
+    pop(): T | undefined {
+        return this.items.pop();
+    }
+}
+
+const s = new Stack<number>();
+s.push(1);
+s.push(2);
+s.push(3);
+
+s.pop(); // 3
 ```
 
 ## การใช้ Generic Types กับ Type Aliases และ Interfaces
