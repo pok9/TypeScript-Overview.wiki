@@ -910,12 +910,12 @@ s.pop(); // 3
 ## การใช้ Generic Types กับ Type Aliases และ Interfaces
 
 ```typescript
-// interface
+// Interface
 interface Dict<T> {
     [key: string]: T
 }
 
-// type a
+// Type Aliases
 type Dict<T>  = {
     [key: string]: T
 }
@@ -933,10 +933,16 @@ console.log(result)
 ## Generic Constraints
 
 ```typescript
-```
+function merge<U extends object, V extends object>(obj1: U, obj2: V) {
+    return { ...obj1, ...obj2 };
+}
 
-```typescript
+// { name: 'pok', age: 24 }
+const result = merge({ name: 'pok'}, { age: 24 });
+
+console.log(result);
 ```
+<img width="644" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/068393c0-5648-4954-8213-122b9afe5906">
 
 ## Conditional Types
 
