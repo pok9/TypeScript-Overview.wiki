@@ -946,10 +946,44 @@ console.log(result);
 
 ## Conditional Types
 
+ในบางกรณีเราต้องการสร้าง type ใหม่ขึ้นมา โดย type ใหม่จะพิจารณาจากเงื่อนไขบางประการที่ทำอยู่บน type เดิม   
+อย่างเช่น   
+T extends U ? X : Y   
+เราอาจจะมี Type เดิมคือ type T เราจะพิจารณาว่า type T เป็น type U มั้ยถ้าเกิด type T เป็น type U เราจะทำการคืนกลับมาเป็น type X แต่ถ้าเกิด type T ไม่ใช่ type U เราจะคืนกลับมาเป็น type Y
+
+
 ```typescript
+// T extends U ? X : Y
+
+type NumOrString = string[] | number[] | number | string | undefined;
+
+type ArrayFilter<T> = T extends unknown[] ? T : never;
+
+// type ArrayOnly = string[] | number[] | never | never | never
+// ถ้ามี type อื่น union กับ never ก็จะเหลือ
+// type ArrayOnly = string[] | number[]
+type ArrayOnly = ArrayFilter<NumOrString>;
 ```
 
 ```typescript
+const person = {
+    name: 'Somchai',
+    age: 24,
+    getName() {
+        return this.name;
+    },
+    getAge() {
+        return this.age;
+    },
+};
+
+type Person = typeof person;
+type FunctionPropKeys<T> = {
+    [K in keyof T]: T[K] extends Function ? K : never
+}[keyof T]
+
+// type PersonFunctionKeys = "getName" | "getAge"
+type PersonFunctionKeys = FunctionPropKeys<Person>
 ```
 
 ## Type Inference
