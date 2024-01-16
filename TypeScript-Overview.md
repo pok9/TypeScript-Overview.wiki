@@ -1065,9 +1065,30 @@ type T23 = Uncapitalize<'Foo' | 'Bar'>; // type T23 = "foo" | "bar"
 ## Exclude และ Extract
 
 ```typescript
+type MyExclude<T, U> = T extends U ? never : T
+
+// T = 'name', U = 'name' | 'age'
+// T = 'age', U = 'name' | 'age'
+// T = 'address', U = 'name' | 'age'
+
+// never | never | 'address'
+
+// type MyAddress = "address"
+type MyAddress = MyExclude<'name' | 'age' | 'address', 'name' | 'age'>;
+
+type MyExtract<T, U> = T extends U ? T : never
+
+// type MyNameAndAge = "name" | "age"
+type MyNameAndAge = MyExtract<'name' | 'age' | 'address', 'name' | 'age'>;
 ```
 
+ในภาษา TypeScript มี Exclude กับ Extract ที่เราเรียกใช้งานได้โดยตรง
 ```typescript
+// type MyAddress = "address"
+type MyAddress = Exclude<'name' | 'age' | 'address', 'name' | 'age'>;
+
+// type MyNameAndAge = "name" | "age"
+type MyNameAndAge = Extract<'name' | 'age' | 'address', 'name' | 'age'>;
 ```
 
 ## NonNullable
