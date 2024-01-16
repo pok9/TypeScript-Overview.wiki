@@ -989,9 +989,32 @@ type PersonFunctionKeys = FunctionPropKeys<Person>
 ## Type Inference
 
 ```typescript
+type Unpacked<T> = T extends (infer R)[] ? R : T;
+
+
+// type StringUnpacked = string
+type StringUnpacked = Unpacked<string>;
+
+// type StringArrUnpacked = string
+type StringArrUnpacked = Unpacked<string[]>;
+
+
+// type StringArrAndNumberArrUnpacked = string | number
+type StringArrAndNumberArrUnpacked = Unpacked<string[] | number[]>;
+
+
+// type StringArrAndNumberArrAndStringAndNumberUnpacked = string | number
+type StringArrAndNumberArrAndStringAndNumberUnpacked = Unpacked<string[] | number[] | string | number>;
 ```
 
 ```typescript
+type Swapped<T> = T extends [infer R, infer S] ? [S, R] : never;
+
+// [number, string]
+type StringNumberSwapped = Swapped<[string, number]>
+
+// never
+type Test = Swapped<string>
 ```
 
 ## Recursive Conditional Types
