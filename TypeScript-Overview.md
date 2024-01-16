@@ -1020,19 +1020,46 @@ type Test = Swapped<string>
 ## Recursive Conditional Types
 
 ```typescript
-```
+type ArrayItem<T> = T extends (infer U)[] ? ArrayItem<U> : T;
 
-```typescript
+// T => number[][], U => number[]
+// T => number[], U => number
+// T => number
+declare function flatten<T extends unknown[]>(arr: T): ArrayItem<T>[];
+
+// const x1: number[][]
+const x1 = [
+    [1, 2],
+    [3, 4],
+]
+// const arr1: number[]
+const arr1 = flatten(x1); // typeof arr === number[]
+
+
+// const x2: (string | number)[][]
+const x2 = [
+    [1, 2],
+    [3, '4'],
+]
+// const arr2: (string | number)[]
+const arr2 = flatten(x2);
 ```
 
 # Utility Types
 
-## Intrinsic String Types
+## Intrinsic String Types   
+ชนิดข้อมูลที่มีอยู่แล้วในภาษา TypeScript และเอาไว้จัดการเกี่ยวกับตัว String Literal Types    
 
 ```typescript
-```
+type T10 = Uppercase<'hello'>; // type T10 = "HELLO"
+type T11 = Lowercase<'HELLO'>; // type T11 = "hello"
+type T12 = Capitalize<'hello'>; // type T12 = "Hello"
+type T13 = Uncapitalize<'Hello'>; // type T13 = "hello"
 
-```typescript
+type T20 = Uppercase<'foo' | 'bar'>; // type T20 = "FOO" | "BAR"
+type T21 = Lowercase<'FOO' | 'BAR'>; // type T21 = "foo" | "bar"
+type T22 = Capitalize<'foo' | 'bar'>; // type T22 = "Foo" | "Bar"
+type T23 = Uncapitalize<'Foo' | 'Bar'>; // type T23 = "foo" | "bar"
 ```
 
 ## Exclude และ Extract
