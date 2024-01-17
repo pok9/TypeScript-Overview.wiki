@@ -1094,6 +1094,10 @@ type MyNameAndAge = Extract<'name' | 'age' | 'address', 'name' | 'age'>;
 ## NonNullable
 
 ```typescript
+type MyNonNullable<T> = T extends null | undefined ? never : T;
+
+// type MyNonNull = string | number
+type MyNonNull = MyNonNullable<number | string | null | undefined>;
 ```
 
 ```typescript
