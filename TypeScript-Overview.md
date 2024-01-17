@@ -1108,9 +1108,24 @@ type MyNonNull = NonNullable <number | string | null | undefined>;
 ## Record
 
 ```typescript
+type MyRecord<T extends string | number | symbol, U> = {
+    [K in T]: U
+};
+
+// type MyPerson = {
+//     name: string;
+//     address: string;
+// }
+type MyPerson = MyRecord<'name' | 'address', string>;
 ```
 
+ในภาษา TypeScript มี Record ที่เราเรียกใช้งานได้โดยตรง
 ```typescript
+// type MyPerson = {
+//     name: string;
+//     address: string;
+// }
+type MyPerson = Record<'name' | 'address', string>;
 ```
 
 ## ReturnType
