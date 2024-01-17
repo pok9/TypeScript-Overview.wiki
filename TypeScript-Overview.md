@@ -1099,8 +1099,10 @@ type MyNonNullable<T> = T extends null | undefined ? never : T;
 // type MyNonNull = string | number
 type MyNonNull = MyNonNullable<number | string | null | undefined>;
 ```
-
+ในภาษา TypeScript มี NonNullable ที่เราเรียกใช้งานได้โดยตรง
 ```typescript
+// type MyNonNull = string | number
+type MyNonNull = NonNullable <number | string | null | undefined>;
 ```
 
 ## Record
