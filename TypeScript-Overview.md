@@ -1167,9 +1167,38 @@ type myGetReturnType = ReturnType<Fn>;
 ## Parameters
 
 ```typescript
+type MyParameters<T extends (...args:any) => any>  = T extends (...args: infer P) => any ? P : never;
+
+type Person = {
+    name: string;
+    age: number;
+};
+
+function get(person: Person, key: keyof Person) {
+    return person[key];
+}
+
+type Fn = typeof get
+
+// type myGetParams = [person: Person, key: "name" | "age"]
+type myGetParams = MyParameters<Fn>;
 ```
 
+ในภาษา TypeScript มี Parameters ที่เราเรียกใช้งานได้โดยตรง
 ```typescript
+type Person = {
+    name: string;
+    age: number;
+};
+
+function get(person: Person, key: keyof Person) {
+    return person[key];
+}
+
+type Fn = typeof get
+
+// type myGetParams = [person: Person, key: "name" | "age"]
+type myGetParams = Parameters<Fn>;
 ```
 
 ## Pick และ Omit
