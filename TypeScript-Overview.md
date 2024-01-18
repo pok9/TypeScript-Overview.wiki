@@ -1204,9 +1204,54 @@ type myGetParams = Parameters<Fn>;
 ## Pick และ Omit
 
 ```typescript
+type Person = {
+    name: string;
+    age: number;
+    address: string;
+};
+
+type MyPick<T, K extends keyof T> = {
+    [P in K]: T[P];
+}
+
+// type MyNameAndAge = {
+//     name: string;
+//     age: number;
+// }
+type MyNameAndAge = MyPick<Person, 'name' | 'age'>;
+
+
+
+// MyOmit เปรียบเสมือน MyPick<Person, 'address'>
+// 1: MyPick<Person, Exclude<keyof Person, 'name' | 'age'>>
+// 2: MyPick<Person, Exclude<'name' | 'age' | 'address', 'name' | 'age'>>
+// 3: MyPick<Person, 'address'>
+
+type MyOmit<T, K extends keyof T> = MyPick<T, Exclude<keyof T, K>>
+
+// type MyAddress = {
+//     address: string;
+// }
+type MyAddress = MyOmit<Person, 'name' | 'age'>;
 ```
 
 ```typescript
+type Person = {
+    name: string;
+    age: number;
+    address: string;
+};
+
+// type MyNameAndAge = {
+//     name: string;
+//     age: number;
+// }
+type MyNameAndAge = Pick<Person, 'name' | 'age'>;
+
+// type MyAddress = {
+//     address: string;
+// }
+type MyAddress = Omit<Person, 'name' | 'age'>;
 ```
 
 ## Required Partial และ Readonly
