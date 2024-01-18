@@ -1180,7 +1180,7 @@ function get(person: Person, key: keyof Person) {
 
 type Fn = typeof get
 
-// type myGetParams = [person: Person, key: "name" | "age"]
+// type myGetParams = [person: Person, key: keyof Person]
 type myGetParams = MyParameters<Fn>;
 ```
 
@@ -1197,7 +1197,7 @@ function get(person: Person, key: keyof Person) {
 
 type Fn = typeof get
 
-// type myGetParams = [person: Person, key: "name" | "age"]
+// type myGetParams = [person: Person, key: keyof Person]
 type myGetParams = Parameters<Fn>;
 ```
 
