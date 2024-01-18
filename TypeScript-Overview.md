@@ -1131,9 +1131,37 @@ type MyPerson = Record<'name' | 'address', string>;
 ## ReturnType
 
 ```typescript
-```
+type MyReturnType<T extends (...args: any) => any> = T extends (...args: any) => infer R ? R : any
 
+type Person = {
+    name: string;
+    age: number;
+};
+
+function get(person: Person, key: keyof Person) {
+    return person[key];
+}
+
+type Fn = typeof get
+
+// type myGetReturnType = string | number
+type myGetReturnType = MyReturnType<Fn>;
+```
+ในภาษา TypeScript มี ReturnType ที่เราเรียกใช้งานได้โดยตรง
 ```typescript
+type Person = {
+    name: string;
+    age: number;
+};
+
+function get(person: Person, key: keyof Person) {
+    return person[key];
+}
+
+type Fn = typeof get
+
+// type myGetReturnType = string | number
+type myGetReturnType = ReturnType<Fn>;
 ```
 
 ## Parameters
