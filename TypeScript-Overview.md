@@ -1417,7 +1417,7 @@ package อะไรก็ตามที่มีตัว slash อยู่�
 <img width="292" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/230c423c-0967-4962-b0c3-ec02cf5ccce6">     
 เพราะฉนั้น package นี้มี slash อยู่ตรงกลางก็เลยถูกเปลี่ยนเป็น underscore 2ครั้งแล้วติดตั้งด้วยด้วยคำสั่งนี้    
 
-<img width="473" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/629baaa2-fe10-4dcc-8a1b-f2e1a4a3d553">     
+<img width="473" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/629baaa2-fe10-4dcc-8a1b-f2e1a4a3d553">        
 เมื่อทำการติดตั้งเสร็จ ก็จะสามารถใช้งานควบคู่กับ TypeScript ได้เป็นที่เรียบร้อย     
 
 
