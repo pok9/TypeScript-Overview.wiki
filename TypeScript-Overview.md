@@ -1383,42 +1383,42 @@ type MyReadOnlyPerson = Readonly<Person>
 <img width="871" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/4033e67c-f4db-4b24-8638-ad267d0fb4d4">   
 โปรเจค Definitely Typed เป็นโปรเจคอยู่ใน github เป็นโปรเจครวบรวม Type ของตัว package ต่างๆที่เขียนด้วย JavaScript   
 
-<img width="915" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/10feab94-1e2a-4347-a1fb-9edcc9d2ded4">   
-ถ้าเรามี package ที่เรากำลังใช้งานอยู่และ package นั้นเขียนด้วย JavaScript และเป็น package ที่มันดัง เพราะฉนั้นเราคาดหวังได้เลยว่ามันจะต้องมี Type ที่ถูกนิยามเอาไว้และให้สามารถเอามาใช้กับตัว TypeScript ได้
+<img width="915" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/10feab94-1e2a-4347-a1fb-9edcc9d2ded4">     
+ถ้าเรามี package ที่เรากำลังใช้งานอยู่และ package นั้นเขียนด้วย JavaScript และเป็น package ที่มันดัง เพราะฉนั้นเราคาดหวังได้เลยว่ามันจะต้องมี Type ที่ถูกนิยามเอาไว้และให้สามารถเอามาใช้กับตัว TypeScript ได้   
 
-![image](https://github.com/pok9/TypeScript-Overview/assets/47868032/2ff8e0de-4e4e-47df-90cb-a2b468a768f7)   
-<img width="501" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/bbed5ca0-589a-4402-a950-53f22217593c">   
-สังเกตว่า loadash ไม่มีสีแดงขึ้นแล้ว
+![image](https://github.com/pok9/TypeScript-Overview/assets/47868032/2ff8e0de-4e4e-47df-90cb-a2b468a768f7)    
+<img width="501" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/bbed5ca0-589a-4402-a950-53f22217593c">     
+สังเกตว่า loadash ไม่มีสีแดงขึ้นแล้ว   
 
-<img width="693" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/6b2384ca-94d0-49df-a77f-9b837e2fe1ef">
-TypeScript สามารถที่จะแนะนำได้แล้วว่ามี function อะไรบ้าง
+<img width="693" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/6b2384ca-94d0-49df-a77f-9b837e2fe1ef">   
+TypeScript สามารถที่จะแนะนำได้แล้วว่ามี function อะไรบ้าง   
 
-<img width="689" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/4c6ac6c5-38dd-4221-ad82-7162c7064932">   
-จะสังเกตเห็นว่า มันสามารถ suggest ทั้งหมดได้แล้ว ว่า last จะต้องส่งค่าอะไรไปบ้าง
+<img width="689" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/4c6ac6c5-38dd-4221-ad82-7162c7064932">     
+จะสังเกตเห็นว่า มันสามารถ suggest ทั้งหมดได้แล้ว ว่า last จะต้องส่งค่าอะไรไปบ้าง   
 
 
-ในบางกรณี ก็จะมี package ที่อาจจะใช้ชื่อที่มี slash ติดมาด้วย    
-อย่างเช่น   
-<img width="288" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/01bb1b7c-da30-47eb-9661-14f86f4eee24">   
-ชื่อ package ของเราจะมี slash ติดมา
+ในบางกรณี ก็จะมี package ที่อาจจะใช้ชื่อที่มี slash ติดมาด้วย     
+อย่างเช่น    
+<img width="288" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/01bb1b7c-da30-47eb-9661-14f86f4eee24">     
+ชื่อ package ของเราจะมี slash ติดมา   
 
-<img width="397" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/359f471c-6adf-460d-93a6-619a639aac73">   
-ตอนเราทำการติดตั้ง package ไม่มีอะไรแปลกไป เราก็ออกคำสั่ง yarn add ตามปกติ
+<img width="397" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/359f471c-6adf-460d-93a6-619a639aac73">     
+ตอนเราทำการติดตั้ง package ไม่มีอะไรแปลกไป เราก็ออกคำสั่ง yarn add ตามปกติ   
 
-<img width="779" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/d4179b56-9240-43a2-a768-6a5c20f1350d">   
+<img width="779" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/d4179b56-9240-43a2-a768-6a5c20f1350d">     
 
-<img width="150" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/759924a4-a24d-48ae-acce-b422c7693b96">  
+<img width="150" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/759924a4-a24d-48ae-acce-b422c7693b96">    
 
-<img width="682" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/7d6de953-6cea-4788-987d-180be253d6d9">
+<img width="682" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/7d6de953-6cea-4788-987d-180be253d6d9">   
  
-package อะไรก็ตามที่มีตัว slash อยู่ข้างใน เวลาที่เราจะต้องทำการ install หรือว่าติดตั้ง Type ของเรา เราจะต้องเปลี่ยน slash เป็นตัว underscore 2ครั้ง 
-<img width="358" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/0ba4367a-3a17-4d7a-8776-2f503519a42d">   
+package อะไรก็ตามที่มีตัว slash อยู่ข้างใน เวลาที่เราจะต้องทำการ install หรือว่าติดตั้ง Type ของเรา เราจะต้องเปลี่ยน slash เป็นตัว underscore 2ครั้ง    
+<img width="358" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/0ba4367a-3a17-4d7a-8776-2f503519a42d">     
 
-<img width="292" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/230c423c-0967-4962-b0c3-ec02cf5ccce6">   
-เพราะฉนั้น package นี้มี slash อยู่ตรงกลางก็เลยถูกเปลี่ยนเป็น underscore 2ครั้งแล้วติดตั้งด้วยด้วยคำสั่งนี้
+<img width="292" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/230c423c-0967-4962-b0c3-ec02cf5ccce6">     
+เพราะฉนั้น package นี้มี slash อยู่ตรงกลางก็เลยถูกเปลี่ยนเป็น underscore 2ครั้งแล้วติดตั้งด้วยด้วยคำสั่งนี้    
 
-<img width="473" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/629baaa2-fe10-4dcc-8a1b-f2e1a4a3d553">   
-เมื่อทำการติดตั้งเสร็จ ก็จะสามารถใช้งานควบคู่กับ TypeScript ได้เป็นที่เรียบร้อย   
+<img width="473" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/629baaa2-fe10-4dcc-8a1b-f2e1a4a3d553">     
+เมื่อทำการติดตั้งเสร็จ ก็จะสามารถใช้งานควบคู่กับ TypeScript ได้เป็นที่เรียบร้อย     
 
 
 ## การประกาศชนิดข้อมูลให้กับ library ด้วยตนเอง
