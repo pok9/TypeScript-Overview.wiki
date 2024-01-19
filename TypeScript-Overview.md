@@ -1423,9 +1423,11 @@ TypeScript สามารถที่จะแนะนำได้แล้ว
  
 ตอนเราทำการติดตั้ง package ไม่มีอะไรแปลกไป เราก็ออกคำสั่ง yarn add ตามปกติ   
 
-<img width="779" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/d4179b56-9240-43a2-a768-6a5c20f1350d">     
+<img width="779" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/d4179b56-9240-43a2-a768-6a5c20f1350d">   
+  
 
 <img width="150" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/759924a4-a24d-48ae-acce-b422c7693b96">    
+
 
 <img width="682" alt="image" src="https://github.com/pok9/TypeScript-Overview/assets/47868032/7d6de953-6cea-4788-987d-180be253d6d9">   
  
