@@ -1235,6 +1235,7 @@ type MyOmit<T, K extends keyof T> = MyPick<T, Exclude<keyof T, K>>
 type MyAddress = MyOmit<Person, 'name' | 'age'>;
 ```
 
+ในภาษา TypeScript มี Omit ที่เราเรียกใช้งานได้โดยตรง
 ```typescript
 type Person = {
     name: string;
@@ -1255,6 +1256,75 @@ type MyAddress = Omit<Person, 'name' | 'age'>;
 ```
 
 ## Required Partial และ Readonly
+
+```typescript
+type Person = {
+    name?: string;
+    age?: number;
+    address?: string;
+};
+
+type MyRequired<T> = {
+    [K in keyof T]-?: T[K]
+}
+
+// type MyRequiredPerson = {
+//     name: string;
+//     age: number;
+//     address: string;
+// }
+type MyRequiredPerson = MyRequired<Person>
+```
+ในภาษา TypeScript มี Required ที่เราเรียกใช้งานได้โดยตรง
+```typescript
+type Person = {
+    name?: string;
+    age?: number;
+    address?: string;
+};
+
+// type MyRequiredPerson = {
+//     name: string;
+//     age: number;
+//     address: string;
+// }
+type MyRequiredPerson = Required<Person>
+```
+
+```typescript
+type Person = {
+    name: string;
+    age: number;
+    address: string;
+};
+
+type MyPartial<T> = {
+    [K in keyof T]?: T[K];
+};
+
+// type MyRequiredPerson = {
+//     name?: string | undefined;
+//     age?: number | undefined;
+//     address?: string | undefined;
+// }
+type MyRequiredPerson = MyPartial<Person>
+```
+
+```typescript
+type Person = {
+    name: string;
+    age: number;
+    address: string;
+};
+
+ในภาษา TypeScript มี Required ที่เราเรียกใช้งานได้โดยตรง
+// type MyRequiredPerson = {
+//     name?: string | undefined;
+//     age?: number | undefined;
+//     address?: string | undefined;
+// }
+type MyRequiredPerson = Partial<Person>
+```
 
 ```typescript
 ```
