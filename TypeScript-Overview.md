@@ -1302,12 +1302,12 @@ type MyPartial<T> = {
     [K in keyof T]?: T[K];
 };
 
-// type MyRequiredPerson = {
+// type MyPartialPerson = {
 //     name?: string | undefined;
 //     age?: number | undefined;
 //     address?: string | undefined;
 // }
-type MyRequiredPerson = MyPartial<Person>
+type MyPartialPerson = MyPartial<Person>
 ```
 
 ```typescript
@@ -1318,18 +1318,47 @@ type Person = {
 };
 
 ในภาษา TypeScript มี Required ที่เราเรียกใช้งานได้โดยตรง
-// type MyRequiredPerson = {
+// type MyPartialPerson = {
 //     name?: string | undefined;
 //     age?: number | undefined;
 //     address?: string | undefined;
 // }
-type MyRequiredPerson = Partial<Person>
+type MyPartialPerson = Partial<Person>
 ```
 
 ```typescript
+type Person = {
+    name: string;
+    age: number;
+    address: string;
+};
+
+type MyReadonly<T> = {
+    readonly [K in keyof T]: T[K]
+}
+
+// type MyReadOnlyPerson = {
+//     readonly name: string;
+//     readonly age: number;
+//     readonly address: string;
+// }
+type MyReadOnlyPerson = MyReadonly<Person>
 ```
 
+ในภาษา TypeScript มี Readonly ที่เราเรียกใช้งานได้โดยตรง
 ```typescript
+type Person = {
+    name: string;
+    age: number;
+    address: string;
+};
+
+// type MyReadOnlyPerson = {
+//     readonly name: string;
+//     readonly age: number;
+//     readonly address: string;
+// }
+type MyReadOnlyPerson = Readonly<Person>
 ```
 
 # Declaration Files
